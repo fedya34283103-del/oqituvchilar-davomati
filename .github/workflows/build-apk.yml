@@ -1,0 +1,32 @@
+name: Android APK Yigish
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Java 17 ornatish
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Gradle ruxsatini berish
+        run: chmod +x gradlew
+
+      - name: Debug APK yigish
+        run: ./gradlew assembleDebug
+
+      - name: Tayyor APK faylni saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: oqituvchilar-davomati-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
